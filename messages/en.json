@@ -148,6 +148,16 @@
     "title": "Courses",
     "subtitle": "Course materials and resources shared with students.",
     "download": "Download PDF",
-    "read": "Read PDF"
+    "read": "Read PDF",
+    "soon": "PDF coming soon",
+    "watch": "Watch on YouTube"
+  },
+  "Pedagogy": {
+    "title": "Pedagogical Achievements",
+    "subtitle": "Work carried out with Master’s and Bachelor’s students.",
+    "master": "Projects with the Master in Arts & Communication",
+    "posters": "Arts & Communication Workshop Posters",
+    "theses": "Supervision of Bachelor’s Theses in Sociology",
+    "soon": "Coming soon"
   }
 }

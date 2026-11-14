@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import Navbar from '@/components/Navbar';
-import { Download, Eye, BookOpen } from 'lucide-react';
+import Image from 'next/image';
+import { Download, Eye, BookOpen, Clapperboard, Clock } from 'lucide-react';
 
 export function generateStaticParams() {
   return [{locale: 'en'}, {locale: 'fr'}, {locale: 'ar'}];
@@ -63,6 +64,85 @@ export default function CoursPage() {
         </div>
         
         <div className="space-y-16">
+          {/* Anthropologie culturelle et sociale */}
+          <div className="scroll-mt-24" id="anthropologie-culturelle">
+            <div className="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+              <BookOpen className="w-8 h-8 text-gold-500" />
+              <h2 className="text-3xl font-bold text-navy-900" dir="auto">
+                الأنثروبولوجيا الثقافية والاجتماعية - Anthropologie culturelle et sociale
+              </h2>
+            </div>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row gap-8 p-6 md:max-w-4xl">
+              <div className="relative w-full md:w-64 flex-shrink-0 aspect-[900/1316] rounded-lg overflow-hidden shadow-md bg-gray-100">
+                <Image
+                  src="/images/courants-pensee-anthropologique.jpg"
+                  alt="Les courants majeurs de la pensée anthropologique"
+                  fill
+                  sizes="(min-width: 768px) 256px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-center">
+                <h3 className="text-2xl font-bold text-navy-900 mb-1">Les courants majeurs de la pensée anthropologique</h3>
+                <p className="text-lg text-gray-700 mb-4" dir="rtl" lang="ar">التيارات (الاتجاهات) الرئيسية في الفكر الأنثروبولوجي</p>
+                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Matière :</span> Anthropologie culturelle et sociale (Deuxième partie)</p>
+                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Support :</span> Polycopié spécifique aux orientations théoriques</p>
+                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Semestre :</span> S1 — 2025-2026</p>
+                <p className="text-sm text-gray-600 mb-6"><span className="font-semibold">Faculté :</span> Lettres et Sciences humaines, Université Ibn Zohr – Agadir</p>
+                <span className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-lg bg-offwhite-50 border border-gray-200 text-gray-600 text-sm font-medium">
+                  <Clock className="w-4 h-4" />
+                  {t('soon')}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Anthropologie visuelle */}
+          <div className="scroll-mt-24" id="anthropologie-visuelle">
+            <div className="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
+              <Clapperboard className="w-8 h-8 text-gold-500" />
+              <h2 className="text-3xl font-bold text-navy-900" dir="auto">
+                الأنثروبولوجيا البصرية - Anthropologie visuelle
+              </h2>
+            </div>
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-6">
+              <h3 className="text-2xl font-bold text-navy-900 mb-1">Nanook of the North</h3>
+              <p className="text-sm text-gray-600 mb-6">Film documentaire de Robert J. Flaherty, 1922</p>
+              <div className="grid gap-8 md:grid-cols-[16rem_1fr] items-start">
+                <div className="relative w-full max-w-xs mx-auto md:mx-0 aspect-[2/3] rounded-lg overflow-hidden shadow-md bg-gray-100">
+                  <Image
+                    src="/images/nanook-of-the-north.jpg"
+                    alt="Affiche du film Nanook of the North"
+                    fill
+                    sizes="(min-width: 768px) 256px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div>
+                  <div className="relative w-full aspect-video rounded-lg overflow-hidden shadow-md bg-black">
+                    <iframe
+                      src="https://www.youtube.com/embed/2RWHspo-5nY"
+                      title="Nanook of the North"
+                      className="absolute inset-0 w-full h-full border-0"
+                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                  <a
+                    href="https://youtu.be/2RWHspo-5nY"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-50 transition-colors font-medium text-sm"
+                  >
+                    <Eye className="w-5 h-5" />
+                    {t('watch')}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {categories.map(category => (
             <div key={category.id} className="scroll-mt-24" id={category.id}>
               <div className="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">

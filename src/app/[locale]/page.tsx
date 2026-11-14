@@ -5,6 +5,7 @@ import Research from '@/components/Research';
 import MediaSection from '@/components/MediaSection';
 import Leadership from '@/components/Leadership';
 import Students from '@/components/Students';
+import Pedagogy from '@/components/Pedagogy';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -23,6 +24,7 @@ export default function Home() {
       <Research />
       <MediaSection />
       <Students />
+      <Pedagogy />
       <Leadership />
       <Contact />
       <Footer />

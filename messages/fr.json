@@ -148,6 +148,16 @@
     "title": "Cours",
     "subtitle": "Supports de cours et ressources partagés avec les étudiants.",
     "download": "Télécharger le PDF",
-    "read": "Lire le PDF"
+    "read": "Lire le PDF",
+    "soon": "PDF bientôt disponible",
+    "watch": "Voir sur YouTube"
+  },
+  "Pedagogy": {
+    "title": "Réalisations pédagogiques",
+    "subtitle": "Travaux conduits avec les étudiants de Master et de Licence.",
+    "master": "Réalisations avec le Master Arts & Communication",
+    "posters": "Affiches d’ateliers Arts & Communication",
+    "theses": "Encadrement de mémoires de Licence en Sociologie",
+    "soon": "Bientôt disponible"
   }
 }
