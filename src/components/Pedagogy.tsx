@@ -1,20 +1,33 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { motion } from 'framer-motion';
-import { GraduationCap, Image as ImageIcon, FileText } from 'lucide-react';
+import { Clapperboard, Film, Users, GraduationCap, Image as ImageIcon, Play } from 'lucide-react';
 
-// Add entries here as materials arrive (title + optional image/link).
-type Item = { title: string; href?: string; image?: string };
-
-const blocks: { key: 'master' | 'posters' | 'theses'; icon: typeof GraduationCap; items: Item[] }[] = [
-  { key: 'master', icon: GraduationCap, items: [] },
-  { key: 'posters', icon: ImageIcon, items: [] },
-  { key: 'theses', icon: FileText, items: [] },
+// Fill these in as materials arrive: set `href` (video link) / `image` (poster path).
+const films = [
+  { title: 'Passionnément confinées', duration: '9 min 34 s', href: '' },
+  { title: 'Coronavirus entre douleur et espoir', duration: '10 min 19 s', href: '' },
 ];
+const posters: { image?: string }[] = [{}, {}];
 
 export default function Pedagogy() {
   const t = useTranslations('Pedagogy');
+  const locale = useLocale();
+
+  const Soon = ({ text }: { text: string }) => (
+    <span className="text-xs text-gray-500 italic">{text}</span>
+  );
+
+  const Group = ({ icon: Icon, title, children }: { icon: typeof Film; title: string; children: React.ReactNode }) => (
+    <div className="rounded-lg bg-offwhite-50 border border-gray-100 p-5">
+      <div className="flex items-center gap-2 mb-4">
+        <Icon className="w-5 h-5 text-gold-500 flex-shrink-0" />
+        <h4 className="font-semibold text-navy-900 text-sm leading-snug">{title}</h4>
+      </div>
+      <ul className="space-y-3 text-sm text-gray-700">{children}</ul>
+    </div>
+  );
 
   return (
     <section id="pedagogie" className="py-20 bg-offwhite-50">
@@ -30,37 +43,82 @@ export default function Pedagogy() {
           <p className="text-gray-600 max-w-2xl mx-auto">{t('subtitle')}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {blocks.map(({ key, icon: Icon, items }, idx) => (
-            <motion.div
-              key={key}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 flex flex-col"
-            >
-              <Icon className="w-8 h-8 text-gold-500 mb-4" />
-              <h3 className="text-lg font-semibold text-navy-900 mb-4">{t(key)}</h3>
-              {items.length > 0 ? (
-                <ul className="space-y-2 text-sm text-gray-700">
-                  {items.map((it) => (
-                    <li key={it.title}>
-                      {it.href ? (
-                        <a href={it.href} target="_blank" rel="noopener noreferrer" className="hover:text-gold-600 underline-offset-2 hover:underline">
-                          {it.title}
-                        </a>
-                      ) : (
-                        it.title
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-gray-500 italic mt-auto">{t('soon')}</p>
-              )}
-            </motion.div>
-          ))}
+        <div className="grid lg:grid-cols-3 gap-8 items-start">
+          {/* Master */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="lg:col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm p-6"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <GraduationCap className="w-8 h-8 text-gold-500" />
+              <h3 className="text-xl font-bold text-navy-900">{t('master')}</h3>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4">
+              <Group icon={Film} title={t('films')}>
+                {films.map((f) => (
+                  <li key={f.title}>
+                    <p className="font-medium text-navy-900">{f.title}</p>
+                    <p className="text-xs text-gray-500 mb-1">{f.duration}</p>
+                    {f.href ? (
+                      <a href={f.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-gold-600 hover:underline">
+                        <Play className="w-3 h-3" /> {t('resource')}
+                      </a>
+                    ) : (
+                      <Soon text={t('link_soon')} />
+                    )}
+                  </li>
+                ))}
+              </Group>
+
+              <Group icon={Clapperboard} title={t('analyses')}>
+                <li>
+                  <a href={`/${locale}/cours#anthropologie-visuelle`} className="font-medium text-navy-900 hover:text-gold-600 hover:underline">
+                    Nanook of the North (Nanouk l’Esquimau)
+                  </a>
+                </li>
+                <li>
+                  <p className="font-medium text-navy-900">{t('film_indian')}</p>
+                  <Soon text={t('title_soon')} />
+                </li>
+              </Group>
+
+              <Group icon={Users} title={t('workshops')}>
+                {posters.map((p, i) => (
+                  <li key={i}>
+                    {p.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.image} alt={`${t('poster')} ${i + 1}`} className="w-full rounded-md shadow-sm" />
+                    ) : (
+                      <div className="flex flex-col items-center justify-center gap-1 h-24 rounded-md border border-dashed border-gray-300 text-gray-400">
+                        <ImageIcon className="w-5 h-5" />
+                        <span className="text-xs">{t('poster')} {i + 1} — {t('soon')}</span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </Group>
+            </div>
+          </motion.div>
+
+          {/* Licence */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="bg-white rounded-xl border border-gray-100 shadow-sm p-6"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <GraduationCap className="w-8 h-8 text-gold-500" />
+              <h3 className="text-xl font-bold text-navy-900">{t('licence')}</h3>
+            </div>
+            <Group icon={Users} title={t('theses')}>
+              <li><Soon text={t('soon')} /></li>
+            </Group>
+          </motion.div>
         </div>
       </div>
     </section>

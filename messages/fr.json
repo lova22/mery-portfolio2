@@ -153,11 +153,19 @@
     "watch": "Voir sur YouTube"
   },
   "Pedagogy": {
-    "title": "Réalisations pédagogiques",
+    "title": "Réalisations pédagogiques et recherches collaboratives",
     "subtitle": "Travaux conduits avec les étudiants de Master et de Licence.",
-    "master": "Réalisations avec le Master Arts & Communication",
-    "posters": "Affiches d’ateliers Arts & Communication",
-    "theses": "Encadrement de mémoires de Licence en Sociologie",
-    "soon": "Bientôt disponible"
+    "master": "Master Arts et Communication",
+    "licence": "Licence fondamentale en sociologie",
+    "films": "Films réalisés",
+    "analyses": "Analyses filmiques et anthropologiques",
+    "workshops": "Ateliers ethnographiques et ethnologiques",
+    "theses": "Encadrement de mémoires de Licence",
+    "soon": "Bientôt disponible",
+    "poster": "Affiche",
+    "film_indian": "Film indien",
+    "link_soon": "Lien bientôt disponible",
+    "resource": "Voir la ressource",
+    "title_soon": "Titre bientôt disponible"
   }
 }

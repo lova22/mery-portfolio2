@@ -153,11 +153,19 @@
     "watch": "Watch on YouTube"
   },
   "Pedagogy": {
-    "title": "Pedagogical Achievements",
+    "title": "Pedagogical Achievements and Collaborative Research",
     "subtitle": "Work carried out with Master’s and Bachelor’s students.",
-    "master": "Projects with the Master in Arts & Communication",
-    "posters": "Arts & Communication Workshop Posters",
-    "theses": "Supervision of Bachelor’s Theses in Sociology",
-    "soon": "Coming soon"
+    "master": "Master in Arts and Communication",
+    "licence": "Bachelor’s Degree in Sociology",
+    "films": "Films produced",
+    "analyses": "Film and anthropological analyses",
+    "workshops": "Ethnographic and ethnological workshops",
+    "theses": "Supervision of Bachelor’s theses",
+    "soon": "Coming soon",
+    "poster": "Poster",
+    "film_indian": "Indian film",
+    "link_soon": "Link coming soon",
+    "resource": "View the resource",
+    "title_soon": "Title coming soon"
   }
 }
