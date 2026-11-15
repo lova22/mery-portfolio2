@@ -13,7 +13,8 @@
   "Media": {
     "title": "In the Media",
     "subtitle": "Interviews, press coverage, and media appearances featuring Dr. Youssoufi's work in academia and chess leadership.",
-    "view": "View"
+    "view": "View",
+    "see_all": "See all media"
   },
   "Hero": {
     "title": "Dr. Meryem Youssoufi",
@@ -166,6 +167,8 @@
     "film_indian": "Indian film",
     "link_soon": "Link coming soon",
     "resource": "View the resource",
-    "title_soon": "Title coming soon"
+    "title_soon": "Title coming soon",
+    "details": "View details",
+    "back": "Back to home"
   }
 }

@@ -24,7 +24,7 @@ export default function Home() {
       <Research />
       <MediaSection />
       <Students />
-      <Pedagogy />
+      <Pedagogy compact />
       <Leadership />
       <Contact />
       <Footer />

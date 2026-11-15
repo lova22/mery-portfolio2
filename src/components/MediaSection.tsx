@@ -3,99 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { ExternalLink, Play, Youtube, Facebook, Instagram, Video, FileText } from 'lucide-react';
-import Image from 'next/image';
-
-type MediaType = 'video' | 'article' | 'social';
-
-type MediaItem = {
-  id: string;
-  type: MediaType;
-  title: string;
-  source: string;
-  url: string;
-  date?: string;
-  embedUrl?: string;
-  thumbnail?: string;
-};
-
-const mediaItems: MediaItem[] = [
-  {
-    id: 'yt-1',
-    type: 'video',
-    title: 'Interview sur YouTube',
-    source: 'YouTube',
-    url: 'https://www.youtube.com/watch?v=hKQ5mysW728',
-    embedUrl: 'https://www.youtube.com/embed/hKQ5mysW728',
-    date: '2024'
-  },
-  {
-    id: 'fb-1',
-    type: 'video',
-    title: 'Couverture Coupe du Trône',
-    source: 'Facebook',
-    url: 'https://www.facebook.com/watch/?v=1152380112905209',
-    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1152380112905209&show_text=false&width=560',
-    date: '2024'
-  },
-  {
-    id: 'fb-2',
-    type: 'video',
-    title: 'Interview Spéciale',
-    source: 'Facebook',
-    url: 'https://www.facebook.com/watch/?v=1214658707344992',
-    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1214658707344992&show_text=false&width=560',
-    date: '2024'
-  },
-  {
-    id: 'insta-1',
-    type: 'social',
-    title: 'Reel Instagram',
-    source: 'Instagram',
-    url: 'https://www.instagram.com/reel/DGRHj_wOrk2/',
-    date: '2024'
-  },
-  {
-    id: 'frme-1',
-    type: 'article',
-    title: 'Actualités FRME (1592)',
-    source: 'FRME Blog',
-    url: 'https://frmechecs.ma/blog/archives/1592',
-    date: '2024'
-  },
-  {
-    id: 'frme-2',
-    type: 'article',
-    title: 'Actualités FRME (1353)',
-    source: 'FRME Blog',
-    url: 'https://frmechecs.ma/blog/archives/1353',
-    date: '2023'
-  },
-  {
-    id: 'tiktok-1',
-    type: 'social',
-    title: 'Vidéo TikTok FRME',
-    source: 'TikTok',
-    url: 'https://www.tiktok.com/@frmechecs/video/7534827531640393016',
-    embedUrl: 'https://www.tiktok.com/embed/v2/7534827531640393016',
-    date: '2024'
-  },
-  {
-    id: 'sawtkom-1',
-    type: 'article',
-    title: 'Article Sawtkom',
-    source: 'Sawtkom.ma',
-    url: 'https://sawtkom.ma/73460.html',
-    date: '2024'
-  },
-  {
-    id: 'frme-3',
-    type: 'article',
-    title: 'Actualités FRME (5070)',
-    source: 'FRME Blog',
-    url: 'https://frmechecs.ma/blog/archives/5070',
-    date: '2024'
-  }
-];
+import NextLink from 'next/link';
+import { useLocale } from 'next-intl';
+import { mediaItems, featuredMediaIds, type MediaType } from '@/data/media';
 
 const getIcon = (type: MediaType, source: string) => {
   if (source.includes('YouTube')) return <Youtube className="w-5 h-5" />;
@@ -106,11 +16,13 @@ const getIcon = (type: MediaType, source: string) => {
   return <ExternalLink className="w-5 h-5" />;
 };
 
-export default function MediaSection() {
+export default function MediaSection({ showAll = false }: { showAll?: boolean }) {
   const t = useTranslations('Media');
+  const locale = useLocale();
+  const items = showAll ? mediaItems : mediaItems.filter((m) => featuredMediaIds.includes(m.id));
 
   return (
-    <section id="media" className="py-20 bg-offwhite-50">
+    <section id="media" className={`${showAll ? 'pt-32' : ''} py-20 bg-offwhite-50`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -123,8 +35,8 @@ export default function MediaSection() {
           <p className="text-gray-600 max-w-2xl mx-auto">{t('subtitle')}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mediaItems.map((item, index) => (
+        <div className={`grid md:grid-cols-2 gap-8 ${showAll ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+          {items.map((item, index) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 20 }}
@@ -187,6 +99,17 @@ export default function MediaSection() {
             </motion.div>
           ))}
         </div>
+
+        {!showAll && (
+          <div className="text-center mt-12">
+            <NextLink
+              href={`/${locale}/medias`}
+              className="inline-flex items-center px-6 py-3 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-navy-50 transition-colors font-medium"
+            >
+              {t('see_all')} →
+            </NextLink>
+          </div>
+        )}
       </div>
     </section>
   );

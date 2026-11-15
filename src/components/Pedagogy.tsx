@@ -2,6 +2,7 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { motion } from 'framer-motion';
+import NextLink from 'next/link';
 import { Clapperboard, Film, Users, GraduationCap, Image as ImageIcon, Play } from 'lucide-react';
 
 // Fill these in as materials arrive: set `href` (video link) / `image` (poster path).
@@ -11,7 +12,7 @@ const films = [
 ];
 const posters: { image?: string }[] = [{}, {}];
 
-export default function Pedagogy() {
+export default function Pedagogy({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('Pedagogy');
   const locale = useLocale();
 
@@ -19,8 +20,8 @@ export default function Pedagogy() {
     <span className="text-xs text-gray-500 italic">{text}</span>
   );
 
-  const Group = ({ icon: Icon, title, children }: { icon: typeof Film; title: string; children: React.ReactNode }) => (
-    <div className="rounded-lg bg-offwhite-50 border border-gray-100 p-5">
+  const Group = ({ icon: Icon, title, children, id }: { icon: typeof Film; title: string; children: React.ReactNode; id?: string }) => (
+    <div id={id} className="scroll-mt-28 rounded-lg bg-offwhite-50 border border-gray-100 p-5">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="w-5 h-5 text-gold-500 flex-shrink-0" />
         <h4 className="font-semibold text-navy-900 text-sm leading-snug">{title}</h4>
@@ -29,8 +30,56 @@ export default function Pedagogy() {
     </div>
   );
 
+
+  if (compact) {
+    const cards = [
+      { id: 'films', icon: Film, title: t('films') },
+      { id: 'analyses', icon: Clapperboard, title: t('analyses') },
+      { id: 'ateliers', icon: Users, title: t('workshops') },
+    ];
+    return (
+      <section id="pedagogie" className="py-20 bg-offwhite-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-4">{t('title')}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">{t('subtitle')}</p>
+            <p className="mt-4 text-sm font-semibold text-gold-600">{t('master')}</p>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {cards.map(({ id, icon: Icon, title }, idx) => (
+              <NextLink key={id} href={`/${locale}/realisations#${id}`} className="block">
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 h-full hover:shadow-md hover:-translate-y-1 transition-all"
+                >
+                  <Icon className="w-8 h-8 text-gold-500 mb-4" />
+                  <h3 className="text-lg font-semibold text-navy-900 mb-4">{title}</h3>
+                  <span className="text-sm font-medium text-gold-600">{t('details')} →</span>
+                </motion.div>
+              </NextLink>
+            ))}
+          </div>
+          <p className="text-center mt-6 text-sm">
+            <NextLink href={`/${locale}/realisations#licence`} className="text-navy-700 hover:text-gold-600 font-medium">
+              {t('licence')} →
+            </NextLink>
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section id="pedagogie" className="py-20 bg-offwhite-50">
+    <section id="pedagogie" className={`${compact ? '' : 'pt-32'} py-20 bg-offwhite-50`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,7 +106,7 @@ export default function Pedagogy() {
               <h3 className="text-xl font-bold text-navy-900">{t('master')}</h3>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
-              <Group icon={Film} title={t('films')}>
+              <Group id="films" icon={Film} title={t('films')}>
                 {films.map((f) => (
                   <li key={f.title}>
                     <p className="font-medium text-navy-900">{f.title}</p>
@@ -73,7 +122,7 @@ export default function Pedagogy() {
                 ))}
               </Group>
 
-              <Group icon={Clapperboard} title={t('analyses')}>
+              <Group id="analyses" icon={Clapperboard} title={t('analyses')}>
                 <li>
                   <a href={`/${locale}/cours#anthropologie-visuelle`} className="font-medium text-navy-900 hover:text-gold-600 hover:underline">
                     Nanook of the North (Nanouk l’Esquimau)
@@ -85,7 +134,7 @@ export default function Pedagogy() {
                 </li>
               </Group>
 
-              <Group icon={Users} title={t('workshops')}>
+              <Group id="ateliers" icon={Users} title={t('workshops')}>
                 {posters.map((p, i) => (
                   <li key={i}>
                     {p.image ? (
@@ -115,7 +164,7 @@ export default function Pedagogy() {
               <GraduationCap className="w-8 h-8 text-gold-500" />
               <h3 className="text-xl font-bold text-navy-900">{t('licence')}</h3>
             </div>
-            <Group icon={Users} title={t('theses')}>
+            <Group id="licence" icon={Users} title={t('theses')}>
               <li><Soon text={t('soon')} /></li>
             </Group>
           </motion.div>

@@ -13,7 +13,8 @@
   "Media": {
     "title": "Dans les Médias",
     "subtitle": "Interviews, articles de presse et apparitions médiatiques mettant en lumière le travail académique et le leadership sportif du Dr Youssoufi.",
-    "view": "Voir"
+    "view": "Voir",
+    "see_all": "Voir tous les médias"
   },
   "Hero": {
     "title": "Dr. Meryem Youssoufi",
@@ -166,6 +167,8 @@
     "film_indian": "Film indien",
     "link_soon": "Lien bientôt disponible",
     "resource": "Voir la ressource",
-    "title_soon": "Titre bientôt disponible"
+    "title_soon": "Titre bientôt disponible",
+    "details": "Voir le détail",
+    "back": "Retour à l’accueil"
   }
 }
