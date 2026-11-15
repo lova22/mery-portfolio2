@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Image from 'next/image';
 import { Download, Eye, BookOpen, Clapperboard, Clock } from 'lucide-react';
@@ -7,8 +7,10 @@ export function generateStaticParams() {
   return [{locale: 'en'}, {locale: 'fr'}, {locale: 'ar'}];
 }
 
-export default function CoursPage() {
-  const t = useTranslations('Cours');
+export default async function CoursPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'Cours' });
 
   const categories = [
     {

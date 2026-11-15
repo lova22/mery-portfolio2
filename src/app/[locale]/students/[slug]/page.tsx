@@ -111,16 +111,17 @@ export default async function StudentPage({ params }: { params: Promise<{ locale
               </div>
             </div>
 
-            {/* Abstract */}
+            {student.abstract && (
             <div>
-              <h2 className="text-2xl font-bold text-navy-900 mb-4 flex items-center">
-                <BookOpen className="w-6 h-6 mr-3 text-gold-600" />
-                {t('abstract') || 'Abstract'}
-              </h2>
-              <div className="prose prose-lg text-gray-600 leading-relaxed max-w-none">
-                <p>{student.abstract}</p>
+                <h2 className="text-2xl font-bold text-navy-900 mb-4 flex items-center">
+                  <BookOpen className="w-6 h-6 mr-3 text-gold-600" />
+                  {t('abstract') || 'Abstract'}
+                </h2>
+                <div className="prose prose-lg text-gray-600 leading-relaxed max-w-none">
+                  <p>{student.abstract}</p>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Keywords */}
             {student.keywords && (
