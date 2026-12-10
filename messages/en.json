@@ -151,7 +151,21 @@
     "download": "Download PDF",
     "read": "Read PDF",
     "soon": "PDF coming soon",
-    "watch": "Watch on YouTube"
+    "watch": "Watch on YouTube",
+    "course_title": "Major Currents of Anthropological Thought",
+    "course_alt": "التيارات (الاتجاهات) الرئيسية في الفكر الأنثروبولوجي",
+    "course_alt_dir": "rtl",
+    "course_alt_lang": "ar",
+    "l_subject": "Subject",
+    "l_support": "Material",
+    "l_semester": "Semester",
+    "l_faculty": "Faculty",
+    "v_subject": "Cultural and Social Anthropology (Part Two)",
+    "v_support": "Course handout on theoretical approaches",
+    "v_semester": "Semester 1 — 2025-2026",
+    "v_faculty": "Faculty of Letters and Human Sciences, Ibn Zohr University – Agadir",
+    "film_subtitle": "Documentary film by Robert J. Flaherty, 1922",
+    "poster_alt": "Poster of the film Nanook of the North"
   },
   "Pedagogy": {
     "title": "Pedagogical Achievements and Collaborative Research",

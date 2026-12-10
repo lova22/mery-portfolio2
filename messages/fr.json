@@ -151,7 +151,21 @@
     "download": "Télécharger le PDF",
     "read": "Lire le PDF",
     "soon": "PDF bientôt disponible",
-    "watch": "Voir sur YouTube"
+    "watch": "Voir sur YouTube",
+    "course_title": "Les courants majeurs de la pensée anthropologique",
+    "course_alt": "التيارات (الاتجاهات) الرئيسية في الفكر الأنثروبولوجي",
+    "course_alt_dir": "rtl",
+    "course_alt_lang": "ar",
+    "l_subject": "Matière",
+    "l_support": "Support",
+    "l_semester": "Semestre",
+    "l_faculty": "Faculté",
+    "v_subject": "Anthropologie culturelle et sociale (Deuxième partie)",
+    "v_support": "Polycopié spécifique aux orientations théoriques",
+    "v_semester": "S1 — 2025-2026",
+    "v_faculty": "Lettres et Sciences humaines, Université Ibn Zohr – Agadir",
+    "film_subtitle": "Film documentaire de Robert J. Flaherty, 1922",
+    "poster_alt": "Affiche du film Nanook of the North"
   },
   "Pedagogy": {
     "title": "Réalisations pédagogiques et recherches collaboratives",

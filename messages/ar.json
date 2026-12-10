@@ -151,7 +151,21 @@
     "download": "تحميل PDF",
     "read": "قراءة PDF",
     "soon": "ملف PDF قريباً",
-    "watch": "المشاهدة على يوتيوب"
+    "watch": "المشاهدة على يوتيوب",
+    "course_title": "التيارات (الاتجاهات) الرئيسية في الفكر الأنثروبولوجي",
+    "course_alt": "Les courants majeurs de la pensée anthropologique",
+    "course_alt_dir": "ltr",
+    "course_alt_lang": "fr",
+    "l_subject": "المادة",
+    "l_support": "الدعامة",
+    "l_semester": "السداسي",
+    "l_faculty": "الكلية",
+    "v_subject": "الأنثروبولوجيا الثقافية والاجتماعية (الجزء الثاني)",
+    "v_support": "مطبوع خاص بالاتجاهات النظرية",
+    "v_semester": "السداسي 1 — 2025-2026",
+    "v_faculty": "كلية الآداب والعلوم الإنسانية، جامعة ابن زهر – أكادير",
+    "film_subtitle": "فيلم وثائقي لروبرت ج. فلاهرتي، 1922",
+    "poster_alt": "ملصق فيلم Nanook of the North"
   },
   "Pedagogy": {
     "title": "الإنجازات البيداغوجية والبحوث التشاركية",

@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Image from 'next/image';
-import { Download, Eye, BookOpen, Clapperboard, Clock } from 'lucide-react';
+import { Download, Eye, BookOpen, Clapperboard } from 'lucide-react';
 
 export function generateStaticParams() {
   return [{locale: 'en'}, {locale: 'fr'}, {locale: 'ar'}];
@@ -11,6 +11,8 @@ export default async function CoursPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Cours' });
+
+  const anthroDriveId = "1Y8Mb3ULwA-9RZ7_hK1Q6iF2PxiR_dTWK";
 
   const categories = [
     {
@@ -74,27 +76,52 @@ export default async function CoursPage({ params }: { params: Promise<{ locale: 
                 الأنثروبولوجيا الثقافية والاجتماعية - Anthropologie culturelle et sociale
               </h2>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row gap-8 p-6 md:max-w-4xl">
-              <div className="relative w-full md:w-64 flex-shrink-0 aspect-[900/1316] rounded-lg overflow-hidden shadow-md bg-gray-100">
-                <Image
-                  src="/images/courants-pensee-anthropologique.jpg"
-                  alt="Les courants majeurs de la pensée anthropologique"
-                  fill
-                  sizes="(min-width: 768px) 256px, 100vw"
-                  className="object-cover"
-                />
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="flex flex-col md:flex-row gap-8 p-6">
+                <div className="relative w-full md:w-64 flex-shrink-0 aspect-[900/1316] rounded-lg overflow-hidden shadow-md bg-gray-100">
+                  <Image
+                    src="/images/courants-pensee-anthropologique.jpg"
+                    alt={t('course_title')}
+                    fill
+                    sizes="(min-width: 768px) 256px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-navy-900 mb-1" dir="auto">{t('course_title')}</h3>
+                  <p className="text-lg text-gray-700 mb-4" dir={t('course_alt_dir')} lang={t('course_alt_lang')}>{t('course_alt')}</p>
+                  <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">{t('l_subject')} :</span> {t('v_subject')}</p>
+                  <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">{t('l_support')} :</span> {t('v_support')}</p>
+                  <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">{t('l_semester')} :</span> {t('v_semester')}</p>
+                  <p className="text-sm text-gray-600 mb-6"><span className="font-semibold">{t('l_faculty')} :</span> {t('v_faculty')}</p>
+                  <div className="flex flex-wrap gap-4">
+                    <a
+                      href={`https://drive.google.com/file/d/${anthroDriveId}/view`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 bg-navy-900 text-white px-5 py-3 rounded-xl hover:bg-navy-800 transition-colors font-medium text-sm sm:text-base"
+                    >
+                      <Eye className="w-5 h-5" />
+                      {t('read')}
+                    </a>
+                    <a
+                      href={`https://drive.google.com/uc?export=download&id=${anthroDriveId}`}
+                      className="flex items-center justify-center gap-2 border-2 border-navy-900 text-navy-900 px-5 py-3 rounded-xl hover:bg-navy-50 transition-colors font-medium text-sm sm:text-base"
+                    >
+                      <Download className="w-5 h-5" />
+                      {t('download')}
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div className="flex flex-col justify-center">
-                <h3 className="text-2xl font-bold text-navy-900 mb-1">Les courants majeurs de la pensée anthropologique</h3>
-                <p className="text-lg text-gray-700 mb-4" dir="rtl" lang="ar">التيارات (الاتجاهات) الرئيسية في الفكر الأنثروبولوجي</p>
-                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Matière :</span> Anthropologie culturelle et sociale (Deuxième partie)</p>
-                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Support :</span> Polycopié spécifique aux orientations théoriques</p>
-                <p className="text-sm text-gray-600 mb-1"><span className="font-semibold">Semestre :</span> S1 — 2025-2026</p>
-                <p className="text-sm text-gray-600 mb-6"><span className="font-semibold">Faculté :</span> Lettres et Sciences humaines, Université Ibn Zohr – Agadir</p>
-                <span className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-lg bg-offwhite-50 border border-gray-200 text-gray-600 text-sm font-medium">
-                  <Clock className="w-4 h-4" />
-                  {t('soon')}
-                </span>
+              <div className="w-full h-[600px] bg-gray-50 border-t border-gray-100">
+                {/* Google Drive PDF embed: read the handout directly on the site */}
+                <iframe
+                  src={`https://drive.google.com/file/d/${anthroDriveId}/preview`}
+                  title={t('course_title')}
+                  className="w-full h-full border-0"
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
           </div>
@@ -109,12 +136,12 @@ export default async function CoursPage({ params }: { params: Promise<{ locale: 
             </div>
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden p-6">
               <h3 className="text-2xl font-bold text-navy-900 mb-1">Nanook of the North</h3>
-              <p className="text-sm text-gray-600 mb-6">Film documentaire de Robert J. Flaherty, 1922</p>
+              <p className="text-sm text-gray-600 mb-6">{t('film_subtitle')}</p>
               <div className="grid gap-8 md:grid-cols-[16rem_1fr] items-start">
                 <div className="relative w-full max-w-xs mx-auto md:mx-0 aspect-[2/3] rounded-lg overflow-hidden shadow-md bg-gray-100">
                   <Image
                     src="/images/nanook-of-the-north.jpg"
-                    alt="Affiche du film Nanook of the North"
+                    alt={t('poster_alt')}
                     fill
                     sizes="(min-width: 768px) 256px, 100vw"
                     className="object-cover"
