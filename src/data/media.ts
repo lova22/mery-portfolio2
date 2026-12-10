@@ -13,6 +13,14 @@ export type MediaItem = {
 
 export const mediaItems: MediaItem[] = [
   {
+    id: 'yt-0',
+    type: 'video',
+    title: 'Reportage : Les rencontres du travail social, 3e édition',
+    source: 'YouTube',
+    url: 'https://www.youtube.com/watch?v=jeYB0MTVv0c',
+    embedUrl: 'https://www.youtube.com/embed/jeYB0MTVv0c'
+  },
+  {
     id: 'yt-1',
     type: 'video',
     title: 'Interview sur YouTube',
@@ -92,4 +100,4 @@ export const mediaItems: MediaItem[] = [
 
 
 // Shown on the home page; the rest appear on the dedicated media page.
-export const featuredMediaIds = ['yt-1', 'fb-1', 'fb-2', 'sawtkom-1'];
+export const featuredMediaIds = ['yt-0', 'yt-1', 'fb-1', 'fb-2'];
