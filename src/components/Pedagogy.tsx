@@ -15,6 +15,11 @@ const posters: { image?: string; title?: string }[] = [
   { image: '/images/atelier-lecture-ethnologique.jpg', title: 'Lecture ethnologique du film ethnographique' },
 ];
 
+const analyses = [
+  { key: 'india', image: '/images/film-india-matri-bhumi.jpg', href: '' },
+  { key: 'nanook', image: '/images/film-nanook-criterion.jpg', href: '/cours#anthropologie-visuelle' },
+];
+
 export default function Pedagogy({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('Pedagogy');
   const locale = useLocale();
@@ -23,13 +28,13 @@ export default function Pedagogy({ compact = false }: { compact?: boolean }) {
     <span className="text-xs text-gray-500 italic">{text}</span>
   );
 
-  const Group = ({ icon: Icon, title, children, id }: { icon: typeof Film; title: string; children: React.ReactNode; id?: string }) => (
+  const Group = ({ icon: Icon, title, children, id, listClass = 'space-y-3' }: { icon: typeof Film; title: string; children: React.ReactNode; id?: string; listClass?: string }) => (
     <div id={id} className="scroll-mt-28 rounded-lg bg-offwhite-50 border border-gray-100 p-5">
       <div className="flex items-center gap-2 mb-4">
         <Icon className="w-5 h-5 text-gold-500 flex-shrink-0" />
         <h4 className="font-semibold text-navy-900 text-sm leading-snug">{title}</h4>
       </div>
-      <ul className="space-y-3 text-sm text-gray-700">{children}</ul>
+      <ul className={`${listClass} text-sm text-gray-700`}>{children}</ul>
     </div>
   );
 
@@ -108,12 +113,12 @@ export default function Pedagogy({ compact = false }: { compact?: boolean }) {
               <GraduationCap className="w-8 h-8 text-gold-500" />
               <h3 className="text-xl font-bold text-navy-900">{t('master')}</h3>
             </div>
-            <div className="grid md:grid-cols-3 gap-4">
-              <Group id="films" icon={Film} title={t('films')}>
+            <div className="space-y-4">
+              <Group id="films" icon={Film} title={t('films')} listClass="grid gap-3 sm:grid-cols-2">
                 {films.map((f) => (
                   <li key={f.title}>
                     <p className="font-medium text-navy-900">{f.title}</p>
-                    <p className="text-xs text-gray-500 mb-1">{f.duration}</p>
+                    <p className="text-xs text-gray-500 mb-1"><bdi dir="ltr">{f.duration}</bdi></p>
                     {f.href ? (
                       <a href={f.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-gold-600 hover:underline">
                         <Play className="w-3 h-3" /> {t('resource')}
@@ -125,19 +130,28 @@ export default function Pedagogy({ compact = false }: { compact?: boolean }) {
                 ))}
               </Group>
 
-              <Group id="analyses" icon={Clapperboard} title={t('analyses')}>
-                <li>
-                  <a href={`/${locale}/cours#anthropologie-visuelle`} className="font-medium text-navy-900 hover:text-gold-600 hover:underline">
-                    Nanook of the North (Nanouk l’Esquimau)
-                  </a>
-                </li>
-                <li>
-                  <p className="font-medium text-navy-900">{t('film_indian')}</p>
-                  <Soon text={t('title_soon')} />
-                </li>
+              <Group id="analyses" icon={Clapperboard} title={t('analyses')} listClass="grid gap-4 xl:grid-cols-2">
+                {analyses.map(({ key, image, href }) => (
+                  <li key={key} className="flex gap-4 rounded-lg bg-white border border-gray-100 p-3">
+                    <a href={image} target="_blank" rel="noopener noreferrer" className="flex-shrink-0 self-start">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={image} alt={t(`analysisItems.${key}.poster`)} loading="lazy" className="w-24 sm:w-28 aspect-[2/3] object-cover rounded-md shadow-sm" />
+                    </a>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-navy-900 leading-snug"><bdi>{t(`analysisItems.${key}.title`)}</bdi></p>
+                      <p className="text-xs text-gold-600 mt-1">{t(`analysisItems.${key}.meta`)}</p>
+                      <p className="text-xs text-gray-600 leading-relaxed mt-2">{t(`analysisItems.${key}.text`)}</p>
+                      {href && (
+                        <a href={`/${locale}${href}`} className="inline-flex items-center gap-1 mt-2 text-xs text-navy-700 font-medium hover:text-gold-600 hover:underline">
+                          <Play className="w-3 h-3" /> {t('watch')}
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
               </Group>
 
-              <Group id="ateliers" icon={Users} title={t('workshops')}>
+              <Group id="ateliers" icon={Users} title={t('workshops')} listClass="grid grid-cols-2 gap-3 items-start">
                 {posters.map((p, i) => (
                   <li key={i}>
                     {p.image ? (

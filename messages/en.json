@@ -178,11 +178,24 @@
     "theses": "Supervision of Bachelor’s theses",
     "soon": "Coming soon",
     "poster": "Poster",
-    "film_indian": "Indian film",
     "link_soon": "Link coming soon",
     "resource": "View the resource",
-    "title_soon": "Title coming soon",
     "details": "View details",
-    "back": "Back to home"
+    "back": "Back to home",
+    "watch": "Watch on the Courses page",
+    "analysisItems": {
+      "india": {
+        "title": "India: Matri Bhumi (India, Mother Earth)",
+        "meta": "Roberto Rossellini · 1959 · Italy / France · 90 min",
+        "text": "Blending documentary and fiction, four stories of contemporary India exploring the ties between people and animals, tradition and technology.",
+        "poster": "Poster of the film India: Matri Bhumi"
+      },
+      "nanook": {
+        "title": "Nanook of the North",
+        "meta": "Robert Flaherty · 1922 · silent film · 79 min",
+        "text": "The life of Nanook and his Inuit family in northern Canada. A pioneering documentary, still debated for its staged scenes and the way it portrays the “other”.",
+        "poster": "Poster of the film Nanook of the North"
+      }
+    }
   }
 }

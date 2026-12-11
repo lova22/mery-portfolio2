@@ -178,11 +178,24 @@
     "theses": "Encadrement de mémoires de Licence",
     "soon": "Bientôt disponible",
     "poster": "Affiche",
-    "film_indian": "Film indien",
     "link_soon": "Lien bientôt disponible",
     "resource": "Voir la ressource",
-    "title_soon": "Titre bientôt disponible",
     "details": "Voir le détail",
-    "back": "Retour à l’accueil"
+    "back": "Retour à l’accueil",
+    "watch": "Voir dans la page Cours",
+    "analysisItems": {
+      "india": {
+        "title": "India: Matri Bhumi (Inde, terre mère)",
+        "meta": "Roberto Rossellini · 1959 · Italie / France · 90 min",
+        "text": "Entre documentaire et fiction, quatre récits sur l’Inde contemporaine qui explorent les liens entre l’homme et l’animal, la tradition et la technique.",
+        "poster": "Affiche du film India: Matri Bhumi"
+      },
+      "nanook": {
+        "title": "Nanook of the North (Nanouk l’Esquimau)",
+        "meta": "Robert Flaherty · 1922 · film muet · 79 min",
+        "text": "La vie de Nanook et de sa famille inuit dans le Grand Nord canadien. Œuvre pionnière du documentaire, toujours discutée pour ses scènes reconstituées et son regard sur l’autre.",
+        "poster": "Affiche du film Nanook of the North"
+      }
+    }
   }
 }
