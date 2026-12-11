@@ -10,7 +10,10 @@ const films = [
   { title: 'Passionnément confinées', duration: '9 min 34 s', href: '' },
   { title: 'Coronavirus entre douleur et espoir', duration: '10 min 19 s', href: '' },
 ];
-const posters: { image?: string }[] = [{}, {}];
+const posters: { image?: string; title?: string }[] = [
+  { image: '/images/atelier-description-ethnographique.jpg', title: 'La description ethnographique' },
+  { image: '/images/atelier-lecture-ethnologique.jpg', title: 'Lecture ethnologique du film ethnographique' },
+];
 
 export default function Pedagogy({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('Pedagogy');
@@ -138,8 +141,10 @@ export default function Pedagogy({ compact = false }: { compact?: boolean }) {
                 {posters.map((p, i) => (
                   <li key={i}>
                     {p.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.image} alt={`${t('poster')} ${i + 1}`} className="w-full rounded-md shadow-sm" />
+                      <a href={p.image} target="_blank" rel="noopener noreferrer" className="block">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.image} alt={p.title} loading="lazy" className="w-full rounded-md shadow-sm hover:shadow-md transition-shadow" />
+                      </a>
                     ) : (
                       <div className="flex flex-col items-center justify-center gap-1 h-24 rounded-md border border-dashed border-gray-300 text-gray-400">
                         <ImageIcon className="w-5 h-5" />
