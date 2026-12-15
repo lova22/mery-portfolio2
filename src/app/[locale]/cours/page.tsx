@@ -124,6 +124,38 @@ export default async function CoursPage({ params }: { params: Promise<{ locale: 
                 ></iframe>
               </div>
             </div>
+
+            {/* Recommended reading */}
+            <div className="mt-8 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col sm:flex-row gap-6">
+              <div className="relative w-32 flex-shrink-0 aspect-[376/531] rounded-md overflow-hidden shadow-md bg-gray-100">
+                <Image
+                  src="/images/anthropologie-culturelle-khatib.jpg"
+                  alt="الأنثروبولوجيا الثقافية - محمد الخطيب"
+                  fill
+                  sizes="128px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex flex-col justify-center">
+                <span className="text-xs font-semibold uppercase tracking-wider text-gold-600 mb-2">{t('ref_label')}</span>
+                <h3 className="text-xl font-bold text-navy-900"><bdi lang="ar">الأنثروبولوجيا الثقافية</bdi></h3>
+                {locale !== 'ar' && <p className="text-sm text-gray-600 italic mb-3">{t('book_title_tr')}</p>}
+                <div className={`text-sm text-gray-600 space-y-1 mb-5 ${locale === 'ar' ? 'mt-3' : ''}`}>
+                  <p><span className="font-semibold">{t('l_author')} :</span> <bdi>محمد الخطيب</bdi></p>
+                  <p><span className="font-semibold">{t('l_publisher')} :</span> <bdi>دار علاء الدين</bdi></p>
+                  <p><span className="font-semibold">{t('l_pages')} :</span> <bdi>21-28</bdi></p>
+                </div>
+                <a
+                  href="https://kotobon.com/book/%D8%A7%D9%84%D8%A3%D9%86%D8%AB%D8%B1%D9%88%D8%A8%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9/TFJFS29JVW96R2ZmQ1lMTnZudFN0QT09"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 self-start border-2 border-navy-900 text-navy-900 px-5 py-2.5 rounded-xl hover:bg-navy-50 transition-colors font-medium text-sm"
+                >
+                  <BookOpen className="w-5 h-5" />
+                  {t('book_cta')} ↗
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Anthropologie visuelle */}

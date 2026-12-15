@@ -165,7 +165,13 @@
     "v_semester": "Semester 1 — 2025-2026",
     "v_faculty": "Faculty of Letters and Human Sciences, Ibn Zohr University – Agadir",
     "film_subtitle": "Documentary film by Robert J. Flaherty, 1922",
-    "poster_alt": "Poster of the film Nanook of the North"
+    "poster_alt": "Poster of the film Nanook of the North",
+    "ref_label": "Recommended reading",
+    "book_title_tr": "Cultural Anthropology",
+    "l_author": "Author",
+    "l_publisher": "Publisher",
+    "l_pages": "Pages",
+    "book_cta": "View / buy the book"
   },
   "Pedagogy": {
     "title": "Pedagogical Achievements and Collaborative Research",

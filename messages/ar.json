@@ -165,7 +165,13 @@
     "v_semester": "السداسي 1 — 2025-2026",
     "v_faculty": "كلية الآداب والعلوم الإنسانية، جامعة ابن زهر – أكادير",
     "film_subtitle": "فيلم وثائقي لروبرت ج. فلاهرتي، 1922",
-    "poster_alt": "ملصق فيلم Nanook of the North"
+    "poster_alt": "ملصق فيلم Nanook of the North",
+    "ref_label": "قراءة مقترحة",
+    "book_title_tr": "Anthropologie culturelle",
+    "l_author": "المؤلف",
+    "l_publisher": "الناشر",
+    "l_pages": "الصفحات",
+    "book_cta": "الاطلاع على الكتاب / شراؤه"
   },
   "Pedagogy": {
     "title": "الإنجازات البيداغوجية والبحوث التشاركية",
