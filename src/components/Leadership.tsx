@@ -40,8 +40,11 @@ export default function Leadership() {
              <h3 className="text-2xl font-bold mb-6 text-white leading-tight">
                {t('role_title')}
              </h3>
-             <p className="text-gray-300 mb-6 text-lg leading-relaxed">
+             <p className="text-gray-300 mb-4 text-lg leading-relaxed">
                {t('role_description')}
+             </p>
+             <p className="text-gray-400 mb-6 text-base leading-relaxed">
+               {t('positions')}
              </p>
              
              <div className="bg-navy-800 p-6 rounded-xl border border-navy-700 shadow-lg">

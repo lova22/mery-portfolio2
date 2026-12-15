@@ -38,8 +38,11 @@ export default function About() {
             <p className="mb-6 leading-relaxed">
               {t('paragraph1')}
             </p>
-            <p className="leading-relaxed mb-8">
+            <p className="leading-relaxed mb-6">
               {t('paragraph2')}
+            </p>
+            <p className="leading-relaxed mb-8 text-base">
+              {t('positions')}
             </p>
             
             <div className="flex flex-wrap items-center gap-6">
