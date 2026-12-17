@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { Download } from 'lucide-react';
 
 export default function Leadership() {
   const t = useTranslations('Leadership');
@@ -46,6 +47,14 @@ export default function Leadership() {
              <p className="text-gray-400 mb-6 text-base leading-relaxed">
                {t('positions')}
              </p>
+             <a
+               href="/cv-chess.pdf"
+               download
+               className="inline-flex items-center gap-2 mb-6 px-5 py-2.5 rounded-lg border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-navy-950 transition-colors text-sm font-semibold"
+             >
+               <Download className="w-4 h-4" />
+               {t('download_cv')}
+             </a>
              
              <div className="bg-navy-800 p-6 rounded-xl border border-navy-700 shadow-lg">
                <h4 className="text-gold-500 font-bold text-lg mb-2 flex items-center">
